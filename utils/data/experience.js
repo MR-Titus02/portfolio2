@@ -15,6 +15,6 @@ export const experiences = [
     id: 3,
     title: 'Full Stack Developer',
     company: 'Freelance',
-    duration: 'June 2-25 - Present',
+    duration: 'June 2025 - Present',
   }
 ]
