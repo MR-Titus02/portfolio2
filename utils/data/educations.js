@@ -1,9 +1,9 @@
 export const educations = [
-    {
-    id: 1,
-    title: "Computing & Information Systems",
-    duration: "2026 August - Present",
-    institution: "Uki Technology School",
+  {
+    "id": 1,
+    "title": "BSc (Hons) in Computing & Information Systems",
+    "duration": "Aug 2026 - Present",
+    "institution": "University of Sabaragamuwa"
   },
   {
     id: 2,
