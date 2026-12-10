@@ -91,7 +91,8 @@ export default function ContactSection() {
 
           <a
             href={contactsData.resume}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="glass-panel group flex items-center justify-between rounded-xl border-emerald-500/30 p-5 transition-all hover:border-emerald-400/60 hover:bg-emerald-500/[0.06]"
           >
             <div className="flex items-center gap-3.5">

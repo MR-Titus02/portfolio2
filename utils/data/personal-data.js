@@ -64,5 +64,5 @@ export const personalData = {
   linkedIn: "https://linkedin.com/in/titus-senthilkumaran",
   tryHackMe: "https://tryhackme.com/p/titusroxsan",
   devUsername: "senthilkumaran_titus",
-  resume: "/resume.pdf",
+  resume: "https://drive.google.com/uc?export=download&id=1tpST8RDIc74E-gXTLPNsfa3xQVDcoaW2",
 };

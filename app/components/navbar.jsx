@@ -52,7 +52,8 @@ export default function Navbar() {
           ))}
           <a
             href={personalData.resume}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-3 inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-medium text-emerald-300 transition-all hover:border-emerald-400 hover:bg-emerald-500/20"
           >
             <FiDownload className="h-3.5 w-3.5" />
@@ -90,7 +91,8 @@ export default function Navbar() {
             <li className="pt-2">
               <a
                 href={personalData.resume}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 font-mono text-xs font-medium text-emerald-300"
               >

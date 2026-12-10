@@ -4,5 +4,5 @@ export const contactsData = {
   github: "https://github.com/MR-Titus02",
   linkedIn: "https://linkedin.com/in/titus-senthilkumaran",
   tryHackMe: "https://tryhackme.com/p/titusroxsan",
-  resume: "/resume.pdf",
+  resume: "https://drive.google.com/uc?export=download&id=1tpST8RDIc74E-gXTLPNsfa3xQVDcoaW2",
 };

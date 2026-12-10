@@ -68,7 +68,8 @@ export default function HeroSection() {
 
             <a
               href={personalData.resume}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/50 px-4 py-2.5 font-mono text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/40 hover:text-emerald-300"
             >
               <FiDownload className="h-3.5 w-3.5" />
