@@ -1,6 +1,6 @@
 {
-  "name": "developer-portfolio",
-  "description": "Portfolio of Abu Said",
+  "name": "titus-portfolio",
+  "description": "Engineering portfolio of Titus Senthilkumaran — Software Engineer (Full-Stack, AI, Automation & Infrastructure)",
   "version": "0.1.0",
   "private": true,
   "scripts": {

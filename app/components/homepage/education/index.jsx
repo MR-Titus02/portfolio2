@@ -1,84 +1,56 @@
-// @flow strict
 import { educations } from "@/utils/data/educations";
-import Image from "next/image";
-import { BsPersonWorkspace } from "react-icons/bs";
-import lottieFile from '../../../assets/lottie/study.json';
-import AnimationLottie from "../../helper/animation-lottie";
-import GlowCard from "../../helper/glow-card";
+import { FiBookOpen, FiCalendar } from "react-icons/fi";
 
-function Education() {
+export default function Education() {
   return (
-    <div id="education" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
-      <Image
-        src="/section.svg"
-        alt="Hero"
-        width={1572}
-        height={795}
-        className="absolute top-0 -z-10"
-      />
-      <div className="flex justify-center -translate-y-[1px]">
-        <div className="w-3/4">
-          <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent  w-full" />
-        </div>
+    <section id="education" className="relative py-16 lg:py-24">
+      <div className="section-divider mb-16" />
+
+      <div className="mb-12">
+        <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+          08 / Education
+        </p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Academic &amp; Technical Training
+        </h2>
       </div>
 
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex  items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Educations
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {educations.map((edu) => (
+          <div
+            key={edu.id}
+            className="glass-panel flex flex-col justify-between rounded-xl p-6 transition-colors hover:border-cyan-500/35"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+                  <FiBookOpen className="h-4 w-4" />
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300">
+                  <FiCalendar className="h-3 w-3" />
+                  {edu.duration}
+                </span>
+              </div>
 
-      <div className="py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="flex justify-center items-start">
-            <div className="w-3/4 h-3/4">
-              <AnimationLottie animationPath={lottieFile} />
+              <h3 className="mt-4 text-base font-bold text-white">
+                {edu.institution}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-cyan-300">
+                {edu.degree}
+              </p>
+              <p className="mt-1 font-mono text-[11px] text-slate-400">
+                {edu.field}
+              </p>
             </div>
-          </div>
 
-          <div>
-            <div className="flex flex-col gap-6">
-              {
-                educations.map(education => (
-                  <GlowCard key={education.id} identifier={`education-${education.id}`}>
-                    <div className="p-3 relative text-white">
-                      <Image
-                        src="/blur-23.svg"
-                        alt="Hero"
-                        width={1080}
-                        height={200}
-                        className="absolute bottom-0 opacity-80"
-                      />
-                      <div className="flex justify-center">
-                        <p className="text-xs sm:text-sm text-[#16f2b3]">
-                          {education.duration}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-x-8 px-3 py-5">
-                        <div className="text-violet-500  transition-all duration-300 hover:scale-125">
-                          <BsPersonWorkspace size={36} />
-                        </div>
-                        <div>
-                          <p className="text-base sm:text-xl mb-2 font-medium uppercase">
-                            {education.title}
-                          </p>
-                          <p className="text-sm sm:text-base">{education.institution}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </GlowCard>
-                ))
-              }
-            </div>
+            {edu.highlights && edu.highlights.length > 0 && (
+              <p className="mt-4 border-t border-slate-800/80 pt-3 text-xs leading-5 text-slate-400">
+                {edu.highlights[0]}
+              </p>
+            )}
           </div>
-        </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Education;
+}

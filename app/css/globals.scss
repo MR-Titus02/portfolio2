@@ -1,37 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --foreground-rgb: rgb(211, 216, 232);
+  --bg-primary: #060a14;
+  --bg-surface: #0b1120;
+  --bg-elevated: #111827;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --accent-emerald: #10b981;
+  --accent-cyan: #22d3ee;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background-color: #0d1224;
+  color: #e2e8f0;
+  background-color: var(--bg-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-#sticky-card-1 {
-  --index: 1;
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-#sticky-card-2 {
-  --index: 2;
+.bg-tech-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
 }
 
-#sticky-card-3 {
-  --index: 3;
+.glass-panel {
+  background: rgba(11, 17, 32, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
-#sticky-card-4 {
-  --index: 4;
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.25) 50%,
+    transparent 100%
+  );
 }
 
-.sticky-card {
-  // padding-top: calc(var(--index) * 2.5rem);
-  top: calc(var(--index) * 4rem);
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }

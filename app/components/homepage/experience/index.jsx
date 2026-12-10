@@ -1,82 +1,122 @@
-// @flow strict
-
 import { experiences } from "@/utils/data/experience";
-import Image from "next/image";
-import { BsPersonWorkspace } from "react-icons/bs";
-import experience from '../../../assets/lottie/code.json';
-import AnimationLottie from "../../helper/animation-lottie";
-import GlowCard from "../../helper/glow-card";
+import { FiBriefcase, FiMapPin, FiCalendar } from "react-icons/fi";
 
-function Experience() {
+export default function Experience() {
   return (
-    <div id="experience" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
-      <Image
-        src="/section.svg"
-        alt="Hero"
-        width={1572}
-        height={795}
-        className="absolute top-0 -z-10"
-      />
+    <section id="experience" className="relative py-16 lg:py-24">
+      <div className="section-divider mb-16" />
 
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex  items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Experiences
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
+      <div className="mb-12">
+        <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+          02 / Experience
+        </p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Professional Experience
+        </h2>
       </div>
 
-      <div className="py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="flex justify-center items-start">
-            <div className="w-full h-full">
-              <AnimationLottie animationPath={experience} />
-            </div>
-          </div>
+      <div className="relative space-y-8 before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-slate-800 md:before:left-[19px]">
+        {experiences.map((exp) => (
+          <div key={exp.id} className="relative pl-10 md:pl-14">
+            {/* Timeline Node */}
+            <span
+              className={`absolute left-2 top-2 flex h-4 w-4 items-center justify-center rounded-full border-2 md:left-3 ${
+                exp.current
+                  ? "border-emerald-400 bg-emerald-500/20"
+                  : "border-cyan-400/70 bg-[#060a14]"
+              }`}
+            >
+              {exp.current && (
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              )}
+            </span>
 
-          <div>
-            <div className="flex flex-col gap-6">
-              {
-                experiences.map(experience => (
-                  <GlowCard key={experience.id} identifier={`experience-${experience.id}`}>
-                    <div className="p-3 relative">
-                      <Image
-                        src="/blur-23.svg"
-                        alt="Hero"
-                        width={1080}
-                        height={200}
-                        className="absolute bottom-0 opacity-80"
-                      />
-                      <div className="flex justify-center">
-                        <p className="text-xs sm:text-sm text-[#16f2b3]">
-                          {experience.duration}
-                        </p>
+            <div className="glass-panel rounded-xl p-6 transition-colors hover:border-slate-700">
+              {/* Company Header */}
+              <div className="flex flex-col justify-between gap-2 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-center">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="text-lg font-bold text-white sm:text-xl">
+                      {exp.company}
+                    </h3>
+                    {exp.current && (
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                        Current
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                    <span className="inline-flex items-center gap-1.5">
+                      <FiMapPin className="h-3.5 w-3.5 text-slate-500" />
+                      {exp.location}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FiBriefcase className="h-3.5 w-3.5 text-slate-500" />
+                      {exp.employmentType}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300">
+                  <FiCalendar className="h-3.5 w-3.5" />
+                  <span>{exp.duration}</span>
+                </div>
+              </div>
+
+              {/* Roles Progression (shows Teceze as one continuous employment with progression) */}
+              <div className="mt-4 space-y-2.5">
+                {exp.progressionNote && (
+                  <p className="font-mono text-xs text-emerald-400">
+                    ↑ {exp.progressionNote}
+                  </p>
+                )}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {exp.roles.map((role) => (
+                    <div
+                      key={`${exp.company}-${role.title}`}
+                      className="rounded-lg border border-slate-800/80 bg-slate-900/60 px-3.5 py-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-slate-100">
+                          {role.title}
+                        </span>
+                        <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                          {role.type}
+                        </span>
                       </div>
-                      <div className="flex items-center gap-x-8 px-3 py-5">
-                        <div className="text-violet-500  transition-all duration-300 hover:scale-125">
-                          <BsPersonWorkspace size={36} />
-                        </div>
-                        <div>
-                          <p className="text-base sm:text-xl mb-2 font-medium uppercase">
-                            {experience.title}
-                          </p>
-                          <p className="text-sm sm:text-base">
-                            {experience.company}
-                          </p>
-                        </div>
-                      </div>
+                      <p className="mt-1 font-mono text-[11px] text-slate-400">
+                        {role.duration}
+                      </p>
                     </div>
-                  </GlowCard>
-                ))
-              }
+                  ))}
+                </div>
+              </div>
+
+              {/* Responsibilities */}
+              <ul className="mt-5 grid grid-cols-1 gap-2 text-sm text-slate-300 md:grid-cols-2">
+                {exp.responsibilities.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 leading-6">
+                    <span className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-cyan-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Tech Stack */}
+              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-4">
+                {exp.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-slate-800 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Experience;
+}

@@ -1,131 +1,56 @@
-export const skillsData = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "TypeScript",
-  "Zod",
-
-  "React",
-  "Next JS",
-  "ViteJs",
-  "Tailwind",
-
-  "Node JS",
-  "Express JS",
-  "Hono",
-
-  "REST APIs",
-  "JWT",
-
-  "MongoDB",
-  "MySQL",
-  "PostgreSQL",
-  "Supabase",
-
-  "Github",
-  "Git",
-  "Github Actions",
-
-  "Docker",
-  "AWS",
-  "Vercel",
-  "Netlify",
-
-  "OWASP Top 10",
-
-  "Python",
-  "Linux",
-
-  "Figma",
-  "Postman",
-  "VSCode"
-
+export const skillCategories = [
+  {
+    category: "Languages",
+    items: ["JavaScript", "TypeScript", "Python", "SQL", "C"],
+  },
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"],
+  },
+  {
+    category: "Backend",
+    items: ["Node.js", "Express", "Hono", "REST APIs", "Zod"],
+  },
+  {
+    category: "Databases",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Supabase"],
+  },
+  {
+    category: "ORMs",
+    items: ["Drizzle ORM", "Prisma"],
+  },
+  {
+    category: "AI & LLM",
+    items: [
+      "Gemini API",
+      "OpenAI API",
+      "LLM Integration",
+      "Prompt Engineering",
+      "Multi-Provider Experimentation",
+    ],
+  },
+  {
+    category: "Automation",
+    items: ["n8n", "Workflow Automation"],
+  },
+  {
+    category: "Infrastructure",
+    items: ["Linux", "Debian", "Docker", "Docker Compose", "Caddy"],
+  },
+  {
+    category: "DevOps",
+    items: ["GitHub Actions", "GitHub Container Registry (GHCR)", "CI/CD"],
+  },
+  {
+    category: "Monitoring",
+    items: ["Uptime Kuma"],
+  },
+  {
+    category: "Security",
+    items: ["JWT", "Refresh Tokens", "RBAC", "API Security", "Rate Limiting"],
+  },
+  {
+    category: "Cloud",
+    items: ["AWS", "Firebase"],
+  },
 ];
-
-// Choose your skills from below. Make sure it's in the same format and spelled correctly.
-// Couldn't find the required skills? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new
-
-
-// AVAILABLE SKILLS
-
-/* 
-  HTML
-  CSS
-  JS 
-  React
-  Next JS
-  Nuxt JS
-  Node JS
-  Vue
-  Angular
-  Docker
-  Photoshop
-  Illustrator
-  Svelte
-  GCP
-  Azure
-  Fastify
-  Haxe
-  Ionic
-  Markdown
-  Microsoft Office
-  Picsart
-  Sketch
-  Unity
-  WolframAlpha
-  Adobe XD
-  After Effects
-  Bootstrap
-  Bulma
-  CapacitorJs
-  Coffeescript
-  MemSQL
-  C
-  C++
-  C#
-  Python
-  Java
-  Julia
-  Matlab
-  Swift
-  Ruby
-  Kotlin
-  Go
-  PHP
-  Flutter
-  Dart
-  Typescript
-  Swift
-  Git
-  Figma
-  Canva
-  Ubuntu
-  Bootstrap
-  MongoDB
-  Tailwind
-  ViteJS
-  VuetifyJS
-  MySQL
-  PostgreSQL
-  Prisma
-  AWS
-  Firebase
-  Blender
-  Premiere Pro
-  Adobe Audition
-  Deno
-  Django
-  Gimp
-  Graphql
-  Lightroom
-  MaterialUI
-  Nginx
-  Numpy
-  OpenCV
-  Pytorch
-  Selenium
-  Strapi
-  Tensorflow
-  Webex
-  Wordpress
-*/

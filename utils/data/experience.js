@@ -1,20 +1,75 @@
 export const experiences = [
   {
     id: 1,
-    title: 'Full Stack Developer',
-    company: 'Teceze',
-    duration: 'May 2026 - August 2026',
+    company: "Jen Info Tech",
+    location: "Remote",
+    employmentType: "Part-time",
+    duration: "September 2026 – Present",
+    current: true,
+    roles: [
+      {
+        title: "Full Stack Software Engineer",
+        duration: "September 2026 – Present",
+        type: "Part-time",
+      },
+    ],
+    summary:
+      "Developing and customizing full-stack web applications, adapting UI systems to client requirements, and integrating backend APIs and databases.",
+    responsibilities: [
+      "Developing and customizing full-stack web applications end to end.",
+      "Implementing frontend features and responsive application functionality.",
+      "Working with existing themes and adapting them to project-specific requirements.",
+      "Integrating APIs, databases, and modular application components.",
+      "Maintaining and improving existing application functionality and reliability.",
+      "Coordinating development tasks and implementation requirements across deliverables.",
+    ],
+    technologies: ["React", "TypeScript", "Node.js", "REST APIs", "Databases"],
   },
   {
     id: 2,
-    title: 'Full Stack Developer Intern',
-    company: 'Teceze',
-    duration: 'November 2025 - May 2026',
+    company: "Teceze",
+    location: "Jaffna, Sri Lanka · On-site",
+    employmentType: "Full-time Progression",
+    duration: "November 2025 – August 2026",
+    current: false,
+    progressionNote: "Progressed from Full Stack Developer Intern to Full-time Web Developer",
+    roles: [
+      {
+        title: "Web Developer",
+        duration: "May 2026 – August 2026",
+        type: "Full-time",
+      },
+      {
+        title: "Full Stack Developer Intern",
+        duration: "November 2025 – May 2026",
+        type: "Internship",
+      },
+    ],
+    summary:
+      "Contributed across frontend, backend, database, authentication, and deployment workflows — growing from an internship into a full-time engineering role.",
+    responsibilities: [
+      "Developed frontend functionality using React and TypeScript.",
+      "Built backend services and REST APIs using Hono and TypeScript.",
+      "Designed and integrated PostgreSQL database operations using Drizzle ORM.",
+      "Implemented strict API schema validation using Zod.",
+      "Worked with JWT authentication, refresh tokens, and role-based access control (RBAC).",
+      "Developed administrative notification functionality.",
+      "Implemented engineer management and document-related API functionality.",
+      "Used Docker and Docker Compose for reproducible application environments.",
+      "Documented and tested endpoints using Swagger / OpenAPI.",
+      "Contributed to application SEO, performance improvements, and CI/CD workflows.",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Hono",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Zod",
+      "JWT & RBAC",
+      "Docker",
+      "Swagger",
+      "CI/CD",
+    ],
   },
-  {
-    id: 3,
-    title: 'Full Stack Developer',
-    company: 'Freelance',
-    duration: 'June 2025 - Present',
-  }
-]
+];

@@ -1,89 +1,116 @@
-// @flow strict
-import { personalData } from '@/utils/data/personal-data';
-import Link from 'next/link';
-import { BiLogoLinkedin } from "react-icons/bi";
-import { CiLocationOn } from "react-icons/ci";
-import { FaFacebook, FaStackOverflow } from 'react-icons/fa';
-import { FaXTwitter } from "react-icons/fa6";
-import { IoLogoGithub, IoMdCall } from "react-icons/io";
-import { MdAlternateEmail } from "react-icons/md";
-import ContactForm from './contact-form';
+import Link from "next/link";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiTryhackme } from "react-icons/si";
+import { FiMail, FiMapPin, FiDownload, FiArrowUpRight } from "react-icons/fi";
+import { contactsData } from "@/utils/data/contactsData";
+import ContactForm from "./contact-form";
 
-function ContactSection() {
+export default function ContactSection() {
   return (
-    <div id="contact" className="my-12 lg:my-16 relative mt-24 text-white">
-      <div className="hidden lg:flex flex-col items-center absolute top-24 -right-8">
-        <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
-          CONTACT
-        </span>
-        <span className="h-36 w-[2px] bg-[#1a1443]"></span>
+    <section id="contact" className="relative py-16 lg:py-24">
+      <div className="section-divider mb-16" />
+
+      <div className="mb-12">
+        <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+          10 / Contact
+        </p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Let&apos;s Build Something Reliable
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-400">
+          Open to software engineering opportunities, full-stack &amp; AI systems work, and technical collaborations.
+        </p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-        <ContactForm />
-        <div className="lg:w-3/4 ">
-          <div className="flex flex-col gap-5 lg:gap-9">
-            <p className="text-sm md:text-xl flex items-center gap-3">
-              <MdAlternateEmail
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={36}
-              />
-              <span>{personalData.email}</span>
-            </p>
-            <p className="text-sm md:text-xl flex items-center gap-3">
-              <IoMdCall
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={36}
-              />
-              <span>
-                {personalData.phone}
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left: Direct Contact Form */}
+        <div className="lg:col-span-7">
+          <ContactForm />
+        </div>
+
+        {/* Right: Direct Links & CV */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div className="glass-panel rounded-xl p-6 space-y-5">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-cyan-400">
+              Direct Channels
+            </h3>
+
+            <a
+              href={`mailto:${contactsData.email}`}
+              className="flex items-center gap-3.5 rounded-lg border border-slate-800/80 bg-slate-900/60 p-3.5 transition-colors hover:border-emerald-500/40"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
+                <FiMail className="h-4 w-4" />
               </span>
-            </p>
-            <p className="text-sm md:text-xl flex items-center gap-3">
-              <CiLocationOn
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={36}
-              />
-              <span>
-                {personalData.address}
+              <div>
+                <div className="font-mono text-[10px] uppercase text-slate-500">Email</div>
+                <div className="text-sm font-medium text-white">{contactsData.email}</div>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-3.5 rounded-lg border border-slate-800/80 bg-slate-900/60 p-3.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                <FiMapPin className="h-4 w-4" />
               </span>
-            </p>
+              <div>
+                <div className="font-mono text-[10px] uppercase text-slate-500">Location</div>
+                <div className="text-sm font-medium text-white">{contactsData.location}</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 pt-1">
+              <Link
+                href={contactsData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-300 transition-colors hover:border-slate-600 hover:text-white"
+              >
+                <FaGithub className="h-5 w-5" />
+                <span>GitHub</span>
+              </Link>
+              <Link
+                href={contactsData.linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
+              >
+                <FaLinkedin className="h-5 w-5" />
+                <span>LinkedIn</span>
+              </Link>
+              <Link
+                href={contactsData.tryHackMe}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
+              >
+                <SiTryhackme className="h-5 w-5" />
+                <span>TryHackMe</span>
+              </Link>
+            </div>
           </div>
-          <div className="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
-            <Link target="_blank" href={personalData.github}>
-              <IoLogoGithub
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-            <Link target="_blank" href={personalData.linkedIn}>
-              <BiLogoLinkedin
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-            <Link target="_blank" href={personalData.twitter}>
-              <FaXTwitter
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-            <Link target="_blank" href={personalData.stackOverflow}>
-              <FaStackOverflow
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-            <Link target="_blank" href={personalData.facebook}>
-              <FaFacebook
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-          </div>
+
+          <a
+            href={contactsData.resume}
+            download
+            className="glass-panel group flex items-center justify-between rounded-xl border-emerald-500/30 p-5 transition-all hover:border-emerald-400/60 hover:bg-emerald-500/[0.06]"
+          >
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <FiDownload className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="text-sm font-semibold text-white">
+                  Download Curriculum Vitae
+                </div>
+                <div className="font-mono text-xs text-slate-400">
+                  PDF Format · Updated Profile
+                </div>
+              </div>
+            </div>
+            <FiArrowUpRight className="h-5 w-5 text-emerald-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default ContactSection;
+}
