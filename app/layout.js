@@ -76,6 +76,9 @@ export const metadata = {
       "Full-Stack Development · AI Engineering · Workflow Automation · Infrastructure",
     images: ["/profile.jpeg"],
   },
+  verification: {
+    google: "n67FM8USfdrq3XBm_n0wghbhkrIBYjUYGdXIS_RmwCU",
+  },
   robots: {
     index: true,
     follow: true,
