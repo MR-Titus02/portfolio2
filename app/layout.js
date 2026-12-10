@@ -24,12 +24,19 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://mrtitus.netlify.app";
+
 export const metadata = {
-  title: "Titus Senthilkumaran — Software Engineer | Full-Stack, AI & Infrastructure",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Titus Senthilkumaran — Software Engineer | Full-Stack, AI & Infrastructure",
+    template: "%s | Titus Senthilkumaran",
+  },
   description:
     "Software Engineer building at the intersection of Full-Stack Development, AI Engineering, Workflow Automation, and Self-Hosted Infrastructure.",
   keywords: [
     "Titus Senthilkumaran",
+    "Senthilkumaran Titus",
     "Software Engineer",
     "Full-Stack Developer",
     "AI Engineering",
@@ -38,6 +45,81 @@ export const metadata = {
     "Docker",
     "Infrastructure Engineering",
     "Cybersecurity",
+    "Sri Lanka Software Engineer",
+  ],
+  authors: [{ name: "Titus Senthilkumaran", url: SITE_URL }],
+  creator: "Titus Senthilkumaran",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "Titus Senthilkumaran — Portfolio",
+    title: "Titus Senthilkumaran — Software Engineer",
+    description:
+      "Building intelligent applications, automating workflows, and engineering reliable digital systems.",
+    images: [
+      {
+        url: "/profile.jpeg",
+        width: 800,
+        height: 800,
+        alt: "Titus Senthilkumaran — Software Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Titus Senthilkumaran — Software Engineer",
+    description:
+      "Full-Stack Development · AI Engineering · Workflow Automation · Infrastructure",
+    images: ["/profile.jpeg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Titus Senthilkumaran",
+  alternateName: "Senthilkumaran Titus",
+  url: SITE_URL,
+  image: `${SITE_URL}/profile.jpeg`,
+  jobTitle: "Software Engineer",
+  description:
+    "Software Engineer specializing in Full-Stack Application Development, AI Integration, Workflow Automation, Backend Engineering, and Infrastructure Deployment.",
+  worksFor: {
+    "@type": "Organization",
+    name: "Jen Info Tech",
+  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Sabaragamuwa University of Sri Lanka",
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "Uki Technology School",
+    },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "LK",
+  },
+  sameAs: [
+    "https://github.com/MR-Titus02",
+    "https://linkedin.com/in/titus-senthilkumaran",
+    "https://tryhackme.com/p/titusroxsan",
   ],
 };
 
@@ -48,6 +130,10 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {process.env.NEXT_PUBLIC_GTM && (
           <>
             <Script
