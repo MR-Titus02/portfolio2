@@ -9,21 +9,42 @@ import InfrastructureSection from "./components/homepage/infrastructure";
 import LeadershipSection from "./components/homepage/leadership";
 import Projects from "./components/homepage/projects";
 import Skills from "./components/homepage/skills";
+import Reveal from "./components/ui/reveal";
 
 export default function Home() {
   return (
     <div suppressHydrationWarning>
       <HeroSection />
-      <AboutSection />
-      <Experience />
-      <Projects />
-      <Skills />
-      <AiAutomationSection />
-      <InfrastructureSection />
-      <CybersecuritySection />
-      <Education />
-      <LeadershipSection />
-      <ContactSection />
+      <Reveal>
+        <AboutSection />
+      </Reveal>
+      <Reveal>
+        <Experience />
+      </Reveal>
+      <Reveal>
+        <Projects />
+      </Reveal>
+      <Reveal>
+        <Skills />
+      </Reveal>
+      <Reveal>
+        <AiAutomationSection />
+      </Reveal>
+      <Reveal>
+        <InfrastructureSection />
+      </Reveal>
+      <Reveal>
+        <CybersecuritySection />
+      </Reveal>
+      <Reveal>
+        <Education />
+      </Reveal>
+      <Reveal>
+        <LeadershipSection />
+      </Reveal>
+      <Reveal>
+        <ContactSection />
+      </Reveal>
     </div>
   );
 }

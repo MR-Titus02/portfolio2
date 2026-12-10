@@ -45,9 +45,71 @@ pre,
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(34, 211, 238, 0.25) 50%,
+    rgba(34, 211, 238, 0.3) 50%,
     transparent 100%
   );
+}
+
+/* Animated gradient text */
+.text-gradient-animated {
+  background: linear-gradient(120deg, #ffffff 0%, #67e8f9 40%, #34d399 70%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shimmer 7s linear infinite;
+}
+
+@keyframes gradient-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Aurora orb drift */
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.08);
+  }
+}
+
+.animate-aurora-slow {
+  animation: aurora-drift 16s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: aurora-drift 20s ease-in-out infinite reverse;
+}
+
+/* Subtle floating motion */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+/* Animated SVG data flow */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.8s linear infinite;
 }
 
 /* Custom scrollbar */

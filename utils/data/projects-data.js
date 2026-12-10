@@ -202,7 +202,7 @@ export const projectsData = [
     statusDetail:
       "Developed and deployed, with ongoing improvements and continued AI provider experimentation.",
     diagramType: "unimind",
-    demo: "",
+    demo: "https://uni-mind.onrender.com/",
     code: "",
   },
   {

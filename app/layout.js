@@ -6,6 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Footer from "./components/footer";
 import ScrollToTop from "./components/helper/scroll-to-top";
 import Navbar from "./components/navbar";
+import Background3D from "./components/ui/background-3d";
 
 import "./css/card.scss";
 import "./css/globals.scss";
@@ -67,15 +68,8 @@ export default function RootLayout({ children }) {
       <body className="font-sans bg-[#060a14] text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
         <ToastContainer theme="dark" position="bottom-right" />
 
-        {/* Subtle technical background grid & ambient glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-tech-grid opacity-[0.22]" />
-          <div className="absolute -top-40 left-1/2 h-[32rem] w-[54rem] -translate-x-1/2 rounded-full bg-cyan-500/[0.06] blur-[120px]" />
-          <div className="absolute top-[40%] -right-40 h-[28rem] w-[28rem] rounded-full bg-emerald-500/[0.05] blur-[120px]" />
-        </div>
+        {/* Interactive 3D perspective network & aurora background */}
+        <Background3D />
 
         <Navbar />
 

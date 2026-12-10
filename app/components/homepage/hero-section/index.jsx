@@ -3,6 +3,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiTryhackme } from "react-icons/si";
 import { FiArrowRight, FiDownload, FiMail, FiTerminal } from "react-icons/fi";
 import { personalData } from "@/utils/data/personal-data";
+import SpotlightCard from "@/app/components/ui/spotlight-card";
+import Reveal from "@/app/components/ui/reveal";
 
 export default function HeroSection() {
   return (
@@ -18,7 +20,7 @@ export default function HeroSection() {
             <span>{personalData.title} · {personalData.location}</span>
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+          <h1 className="text-gradient-animated text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
             {personalData.name}
           </h1>
 
@@ -104,70 +106,75 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Engineering System Overview Card */}
-        <div className="lg:col-span-5">
-          <div className="glass-panel overflow-hidden rounded-xl shadow-2xl shadow-black/40">
-            {/* Window Header */}
-            <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/80 px-4 py-3">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
-              </div>
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                <FiTerminal className="h-3.5 w-3.5 text-emerald-400" />
-                <span>engineer.profile.json</span>
-              </div>
-            </div>
-
-            {/* Body */}
-            <div className="p-5 font-mono text-xs leading-6 sm:p-6">
-              <div className="space-y-2.5 text-slate-300">
-                <div>
-                  <span className="text-slate-500">role:</span>{" "}
-                  <span className="text-emerald-300">&quot;Full Stack Software Engineer&quot;</span>
+        {/* Right: Engineering System Overview Card with 3D Tilt & Float */}
+        <Reveal delay={150} className="lg:col-span-5">
+          <div className="animate-float">
+            <SpotlightCard
+              spotlightColor="rgba(16, 185, 129, 0.16)"
+              className="shadow-2xl shadow-cyan-950/40"
+            >
+              {/* Window Header */}
+              <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/80 px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
                 </div>
-                <div>
-                  <span className="text-slate-500">current:</span>{" "}
-                  <span className="text-cyan-300">&quot;Jen Info Tech&quot;</span>
-                </div>
-                <div>
-                  <span className="text-slate-500">previous:</span>{" "}
-                  <span className="text-slate-200">&quot;Teceze (Intern → Full-Time)&quot;</span>
-                </div>
-                <div>
-                  <span className="text-slate-500">flagship_infra:</span>{" "}
-                  <span className="text-amber-300">&quot;Nexora (3-Node Debian 13 Cluster)&quot;</span>
-                </div>
-                <div>
-                  <span className="text-slate-500">ai_focus:</span>{" "}
-                  <span className="text-slate-200">
-                    [&quot;LLM Routing&quot;, &quot;n8n Queue Mode&quot;, &quot;AI Agents&quot;]
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-500">security:</span>{" "}
-                  <span className="text-emerald-400">&quot;TryHackMe Top 1% · Google Cybersec&quot;</span>
+                <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                  <FiTerminal className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>engineer.profile.json</span>
                 </div>
               </div>
 
-              <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-800/80 pt-4 text-center">
-                <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5">
-                  <div className="text-base font-bold text-white">3-Node</div>
-                  <div className="mt-0.5 text-[10px] text-slate-400">Self-Hosted Infra</div>
+              {/* Body */}
+              <div className="p-5 font-mono text-xs leading-6 sm:p-6">
+                <div className="space-y-2.5 text-slate-300">
+                  <div>
+                    <span className="text-slate-500">role:</span>{" "}
+                    <span className="text-emerald-300">&quot;Full Stack Software Engineer&quot;</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">current:</span>{" "}
+                    <span className="text-cyan-300">&quot;Jen Info Tech&quot;</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">previous:</span>{" "}
+                    <span className="text-slate-200">&quot;Teceze (Intern → Full-Time)&quot;</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">flagship_infra:</span>{" "}
+                    <span className="text-amber-300">&quot;Nexora (3-Node Debian 13 Cluster)&quot;</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">ai_focus:</span>{" "}
+                    <span className="text-slate-200">
+                      [&quot;LLM Routing&quot;, &quot;n8n Queue Mode&quot;, &quot;AI Agents&quot;]
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">security:</span>{" "}
+                    <span className="text-emerald-400">&quot;TryHackMe Top 1% · Google Cybersec&quot;</span>
+                  </div>
                 </div>
-                <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5">
-                  <div className="text-base font-bold text-cyan-300">AI + n8n</div>
-                  <div className="mt-0.5 text-[10px] text-slate-400">Automation Stack</div>
-                </div>
-                <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5">
-                  <div className="text-base font-bold text-emerald-400">Top 1%</div>
-                  <div className="mt-0.5 text-[10px] text-slate-400">TryHackMe</div>
+
+                <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-800/80 pt-4 text-center">
+                  <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5 transition-colors hover:border-emerald-500/40">
+                    <div className="text-base font-bold text-white">3-Node</div>
+                    <div className="mt-0.5 text-[10px] text-slate-400">Self-Hosted Infra</div>
+                  </div>
+                  <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5 transition-colors hover:border-cyan-500/40">
+                    <div className="text-base font-bold text-cyan-300">AI + n8n</div>
+                    <div className="mt-0.5 text-[10px] text-slate-400">Automation Stack</div>
+                  </div>
+                  <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5 transition-colors hover:border-emerald-500/40">
+                    <div className="text-base font-bold text-emerald-400">Top 1%</div>
+                    <div className="mt-0.5 text-[10px] text-slate-400">TryHackMe</div>
+                  </div>
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

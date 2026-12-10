@@ -41,10 +41,10 @@ export default function ArchitectureDiagram({ type }) {
               TLS Termination &amp; Reverse Proxy
             </text>
 
-            {/* Connectors from Edge to 3 Servers */}
-            <path d="M 400 58 L 160 106" stroke="#22d3ee" strokeWidth="1.2" strokeDasharray="4 3" markerEnd="url(#arrow-cyan)" />
-            <path d="M 460 58 L 460 106" stroke="#22d3ee" strokeWidth="1.2" strokeDasharray="4 3" markerEnd="url(#arrow-cyan)" />
-            <path d="M 520 58 L 760 106" stroke="#22d3ee" strokeWidth="1.2" strokeDasharray="4 3" markerEnd="url(#arrow-cyan)" />
+            {/* Connectors from Edge to 3 Servers with live animated data flow */}
+            <path d="M 400 58 L 160 106" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="6 4" className="animate-dash-flow" markerEnd="url(#arrow-cyan)" />
+            <path d="M 460 58 L 460 106" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="6 4" className="animate-dash-flow" markerEnd="url(#arrow-cyan)" />
+            <path d="M 520 58 L 760 106" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="6 4" className="animate-dash-flow" markerEnd="url(#arrow-cyan)" />
 
             {/* Server 01 */}
             <rect x="24" y="112" width="272" height="196" rx="10" fill="#0b1120" stroke="#10b981" strokeWidth="1.3" />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FiArrowUpRight, FiGithub, FiExternalLink, FiLayers } from "react-icons/fi";
 import { projectsData } from "@/utils/data/projects-data";
+import SpotlightCard from "@/app/components/ui/spotlight-card";
 
 const statusStyles = {
   operational: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
@@ -32,7 +33,11 @@ export default function Projects() {
 
       {/* Flagship Spotlight: Nexora */}
       {flagship && (
-        <div className="glass-panel mb-8 overflow-hidden rounded-2xl border-emerald-500/25 transition-all hover:border-emerald-500/45">
+        <SpotlightCard
+          tilt={false}
+          spotlightColor="rgba(16, 185, 129, 0.16)"
+          className="mb-8 rounded-2xl border-emerald-500/25 hover:border-emerald-500/50"
+        >
           <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -116,16 +121,18 @@ export default function Projects() {
               </div>
             </div>
           </div>
-        </div>
+        </SpotlightCard>
       )}
 
       {/* Other Featured Projects Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {otherProjects.map((project) => (
-          <article
+          <SpotlightCard
             key={project.id}
-            className="glass-panel group flex flex-col justify-between rounded-xl p-6 transition-all hover:-translate-y-0.5 hover:border-cyan-500/40"
+            spotlightColor="rgba(34, 211, 238, 0.16)"
+            className="group p-6"
           >
+            <article className="flex h-full flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-slate-500">
@@ -197,7 +204,8 @@ export default function Projects() {
                 )}
               </div>
             </div>
-          </article>
+            </article>
+          </SpotlightCard>
         ))}
       </div>
     </section>
