@@ -7,6 +7,7 @@ import Footer from "./components/footer";
 import ScrollToTop from "./components/helper/scroll-to-top";
 import Navbar from "./components/navbar";
 import Background3D from "./components/ui/background-3d";
+import ScrollProgress from "./components/ui/scroll-progress";
 
 import "./css/card.scss";
 import "./css/globals.scss";
@@ -68,12 +69,15 @@ export default function RootLayout({ children }) {
       <body className="font-sans bg-[#060a14] text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
         <ToastContainer theme="dark" position="bottom-right" />
 
+        {/* Global top scroll progress beam */}
+        <ScrollProgress />
+
         {/* Interactive 3D perspective network & aurora background */}
         <Background3D />
 
         <Navbar />
 
-        <main className="relative mx-auto min-h-screen px-5 sm:px-8 lg:max-w-[72rem] xl:max-w-[78rem] pt-20">
+        <main className="relative z-10 mx-auto min-h-screen px-5 sm:px-8 lg:max-w-[72rem] xl:max-w-[78rem] pt-20">
           {children}
           <ScrollToTop />
         </main>

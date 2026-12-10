@@ -6,7 +6,7 @@ import { personalData } from "@/utils/data/personal-data";
 
 export default function Footer() {
   return (
-    <footer className="relative mt-20 border-t border-slate-800/80 bg-[#050811] text-slate-400">
+    <footer className="relative z-10 mt-20 border-t border-slate-800/80 bg-[#050811]/90 backdrop-blur-md text-slate-400">
       <div className="section-divider" />
       <div className="mx-auto flex flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8 lg:max-w-[72rem] xl:max-w-[78rem]">
         <div className="flex flex-col items-center gap-1 sm:items-start">

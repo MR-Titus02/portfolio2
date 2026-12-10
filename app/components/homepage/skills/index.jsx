@@ -1,4 +1,5 @@
 import { skillCategories } from "@/utils/data/skills";
+import SpotlightCard from "@/app/components/ui/spotlight-card";
 
 export default function Skills() {
   return (
@@ -19,9 +20,10 @@ export default function Skills() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {skillCategories.map((group) => (
-          <div
+          <SpotlightCard
             key={group.category}
-            className="glass-panel rounded-xl p-5 transition-colors hover:border-cyan-500/35"
+            spotlightColor="rgba(34, 211, 238, 0.14)"
+            className="p-5"
           >
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
               {group.category}
@@ -36,7 +38,7 @@ export default function Skills() {
                 </span>
               ))}
             </div>
-          </div>
+          </SpotlightCard>
         ))}
       </div>
     </section>

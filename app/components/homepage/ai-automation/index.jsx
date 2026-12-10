@@ -1,4 +1,5 @@
 import { FiCpu, FiGitBranch, FiLayers } from "react-icons/fi";
+import SpotlightCard from "@/app/components/ui/spotlight-card";
 
 const pillars = [
   {
@@ -45,33 +46,36 @@ export default function AiAutomationSection() {
         {pillars.map((pillar) => {
           const Icon = pillar.icon;
           return (
-            <div
+            <SpotlightCard
               key={pillar.title}
-              className="glass-panel flex flex-col justify-between rounded-xl p-6 transition-colors hover:border-emerald-500/35"
+              spotlightColor="rgba(16, 185, 129, 0.15)"
+              className="p-6"
             >
-              <div>
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-                  <Icon className="h-5 w-5" />
+              <div className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-white">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-6 text-slate-400">
+                    {pillar.description}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-white">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-6 text-slate-400">
-                  {pillar.description}
-                </p>
-              </div>
 
-              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-4">
-                {pillar.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded border border-slate-800 bg-slate-900/70 px-2 py-0.5 font-mono text-[10px] text-cyan-300"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-4">
+                  {pillar.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border border-slate-800 bg-slate-900/70 px-2 py-0.5 font-mono text-[10px] text-cyan-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            </SpotlightCard>
           );
         })}
       </div>

@@ -5,6 +5,7 @@ import { FiArrowRight, FiDownload, FiMail, FiTerminal } from "react-icons/fi";
 import { personalData } from "@/utils/data/personal-data";
 import SpotlightCard from "@/app/components/ui/spotlight-card";
 import Reveal from "@/app/components/ui/reveal";
+import RoleTypewriter from "@/app/components/ui/role-typewriter";
 
 export default function HeroSection() {
   return (
@@ -15,9 +16,12 @@ export default function HeroSection() {
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left: Identity & Value Proposition */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs text-emerald-300">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 shadow-[0_0_20px_rgba(16,185,129,0.12)]">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{personalData.title} · {personalData.location}</span>
+            <span className="font-mono text-xs text-slate-300">
+              {personalData.title} ·
+            </span>
+            <RoleTypewriter items={personalData.specializations} />
           </div>
 
           <h1 className="text-gradient-animated text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">

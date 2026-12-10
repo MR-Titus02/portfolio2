@@ -1,5 +1,6 @@
 import { educations } from "@/utils/data/educations";
 import { FiBookOpen, FiCalendar } from "react-icons/fi";
+import SpotlightCard from "@/app/components/ui/spotlight-card";
 
 export default function Education() {
   return (
@@ -17,38 +18,41 @@ export default function Education() {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {educations.map((edu) => (
-          <div
+          <SpotlightCard
             key={edu.id}
-            className="glass-panel flex flex-col justify-between rounded-xl p-6 transition-colors hover:border-cyan-500/35"
+            spotlightColor="rgba(34, 211, 238, 0.14)"
+            className="p-6"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                  <FiBookOpen className="h-4 w-4" />
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300">
-                  <FiCalendar className="h-3 w-3" />
-                  {edu.duration}
-                </span>
+            <div className="flex h-full flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+                    <FiBookOpen className="h-4 w-4" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300">
+                    <FiCalendar className="h-3 w-3" />
+                    {edu.duration}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-base font-bold text-white">
+                  {edu.institution}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-cyan-300">
+                  {edu.degree}
+                </p>
+                <p className="mt-1 font-mono text-[11px] text-slate-400">
+                  {edu.field}
+                </p>
               </div>
 
-              <h3 className="mt-4 text-base font-bold text-white">
-                {edu.institution}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-cyan-300">
-                {edu.degree}
-              </p>
-              <p className="mt-1 font-mono text-[11px] text-slate-400">
-                {edu.field}
-              </p>
+              {edu.highlights && edu.highlights.length > 0 && (
+                <p className="mt-4 border-t border-slate-800/80 pt-3 text-xs leading-5 text-slate-400">
+                  {edu.highlights[0]}
+                </p>
+              )}
             </div>
-
-            {edu.highlights && edu.highlights.length > 0 && (
-              <p className="mt-4 border-t border-slate-800/80 pt-3 text-xs leading-5 text-slate-400">
-                {edu.highlights[0]}
-              </p>
-            )}
-          </div>
+          </SpotlightCard>
         ))}
       </div>
     </section>
