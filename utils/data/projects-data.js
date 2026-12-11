@@ -213,8 +213,8 @@ export const projectsData = [
     name: "DreamRoute",
     subtitle: "AI-Powered Career Guidance Platform",
     categories: ["AI Applications", "Education Technology", "Full-Stack"],
-    status: "In Development",
-    statusType: "in-development",
+    status: "Restructuring",
+    statusType: "archived",
     role: "Full-Stack Engineer",
     shortDescription:
       "A career guidance platform combining structured career data, interactive React Flow roadmaps, OpenAI-assisted guidance, OAuth + JWT/RBAC security, and AWS infrastructure exposure.",
@@ -261,7 +261,8 @@ export const projectsData = [
       "Interactive frontend visualization",
       "Database-driven application architecture",
     ],
-    statusDetail: "Personal project actively under development.",
+    statusDetail:
+      "Archived — currently being restructured with an updated architecture and scope.",
     diagramType: "dreamroute",
     demo: "",
     code: "https://github.com/MR-Titus02/DreamRoute",

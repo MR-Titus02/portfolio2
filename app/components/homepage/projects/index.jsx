@@ -7,6 +7,7 @@ const statusStyles = {
   operational: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
   deployed: "border-cyan-500/35 bg-cyan-500/10 text-cyan-300",
   "in-development": "border-amber-500/35 bg-amber-500/10 text-amber-300",
+  archived: "border-slate-600/60 bg-slate-800/70 text-slate-300",
 };
 
 export default function Projects() {

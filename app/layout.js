@@ -79,6 +79,14 @@ export const metadata = {
   verification: {
     google: "n67FM8USfdrq3XBm_n0wghbhkrIBYjUYGdXIS_RmwCU",
   },
+  icons: {
+    icon: [
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icon-48.png"],
+  },
   robots: {
     index: true,
     follow: true,
@@ -91,38 +99,50 @@ export const metadata = {
   },
 };
 
-const personJsonLd = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Titus Senthilkumaran",
-  alternateName: "Senthilkumaran Titus",
-  url: SITE_URL,
-  image: `${SITE_URL}/profile.jpeg`,
-  jobTitle: "Software Engineer",
-  description:
-    "Software Engineer specializing in Full-Stack Application Development, AI Integration, Workflow Automation, Backend Engineering, and Infrastructure Deployment.",
-  worksFor: {
-    "@type": "Organization",
-    name: "Jen Info Tech",
-  },
-  alumniOf: [
+  "@graph": [
     {
-      "@type": "CollegeOrUniversity",
-      name: "Sabaragamuwa University of Sri Lanka",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Titus Senthilkumaran",
+      alternateName: "Titus Senthilkumaran Portfolio",
     },
     {
-      "@type": "EducationalOrganization",
-      name: "Uki Technology School",
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Titus Senthilkumaran",
+      alternateName: "Senthilkumaran Titus",
+      url: SITE_URL,
+      image: `${SITE_URL}/profile.jpeg`,
+      jobTitle: "Software Engineer",
+      description:
+        "Software Engineer specializing in Full-Stack Application Development, AI Integration, Workflow Automation, Backend Engineering, and Infrastructure Deployment.",
+      worksFor: {
+        "@type": "Organization",
+        name: "Jen Info Tech",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Sabaragamuwa University of Sri Lanka",
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "Uki Technology School",
+        },
+      ],
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "LK",
+      },
+      sameAs: [
+        "https://github.com/MR-Titus02",
+        "https://linkedin.com/in/titus-senthilkumaran",
+        "https://tryhackme.com/p/titusroxsan",
+      ],
     },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "LK",
-  },
-  sameAs: [
-    "https://github.com/MR-Titus02",
-    "https://linkedin.com/in/titus-senthilkumaran",
-    "https://tryhackme.com/p/titusroxsan",
   ],
 };
 
@@ -130,13 +150,18 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <head>
+      <body
+        suppressHydrationWarning
+        className="font-sans bg-[#060a14] text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-300"
+      >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+
         {process.env.NEXT_PUBLIC_GTM && (
           <>
             <Script
@@ -153,9 +178,7 @@ export default function RootLayout({ children }) {
             </Script>
           </>
         )}
-      </head>
 
-      <body className="font-sans bg-[#060a14] text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
         <ToastContainer theme="dark" position="bottom-right" />
 
         {/* Global top scroll progress beam */}
