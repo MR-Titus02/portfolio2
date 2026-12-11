@@ -12,12 +12,13 @@ export default function ArchitectureDiagram({ type }) {
               Non-root Containers · Internal DB Networks
             </span>
           </div>
-          <svg
-            viewBox="0 0 920 330"
-            className="w-full h-auto"
-            role="img"
-            aria-label="Nexora three-server Debian 13 infrastructure architecture diagram"
-          >
+          <div className="overflow-x-auto pb-2">
+            <svg
+              viewBox="0 0 920 330"
+              className="min-w-[640px] w-full h-auto"
+              role="img"
+              aria-label="Nexora three-server Debian 13 infrastructure architecture diagram"
+            >
             <defs>
               <marker
                 id="arrow-cyan"
@@ -123,6 +124,7 @@ export default function ArchitectureDiagram({ type }) {
               • Caddy HTTPS ingress
             </text>
           </svg>
+          </div>
         </div>
 
         {/* CI/CD Deployment Pipeline Diagram */}

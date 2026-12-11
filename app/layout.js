@@ -155,7 +155,7 @@ export default function RootLayout({ children }) {
     >
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#060a14] text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-300"
+        className="overflow-x-hidden font-sans bg-[#060a14] text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-300"
       >
         <script
           type="application/ld+json"

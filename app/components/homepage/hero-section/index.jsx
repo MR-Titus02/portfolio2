@@ -16,9 +16,9 @@ export default function HeroSection() {
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left: Identity & Value Proposition */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 shadow-[0_0_20px_rgba(16,185,129,0.12)]">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-xs text-slate-300">
+          <div className="mb-5 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 shadow-[0_0_20px_rgba(16,185,129,0.12)] sm:rounded-full sm:px-4">
+            <span className="h-2 w-2 flex-shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-mono text-[11px] text-slate-300 sm:text-xs">
               {personalData.title} ·
             </span>
             <RoleTypewriter items={personalData.specializations} />

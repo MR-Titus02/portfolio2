@@ -32,10 +32,10 @@ export const experiences = [
     employmentType: "Full-time Progression",
     duration: "November 2025 – August 2026",
     current: false,
-    progressionNote: "Progressed from Full Stack Developer Intern to Full-time Web Developer",
+    progressionNote: "Progressed from Full Stack Developer Intern to Full-time Full Stack Developer",
     roles: [
       {
-        title: "Web Developer",
+        title: "Full Stack Developer",
         duration: "May 2026 – August 2026",
         type: "Full-time",
       },

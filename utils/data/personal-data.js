@@ -21,7 +21,7 @@ export const personalData = {
   ],
   aboutBackground: [
     "Currently working as a Full Stack Software Engineer at Jen Info Tech.",
-    "Previously worked at Teceze, progressing from Full Stack Developer Intern to a full-time Web Developer position.",
+    "Previously worked at Teceze, progressing from Full Stack Developer Intern to a full-time Full Stack Developer position.",
     "Undergraduate in Computing & Information Systems at Sabaragamuwa University of Sri Lanka.",
     "Completed Full Stack Development training at Uki Technology School.",
     "Focused on the intersection of software engineering, AI, automation, and cybersecurity — building practical, production-minded systems rather than isolated tutorials.",
