@@ -32,9 +32,9 @@ export default function RoleTypewriter({ items = [] }) {
   if (!items.length) return null;
 
   return (
-    <span className="inline-flex items-center font-mono text-xs text-emerald-300 sm:text-sm">
+    <span className="inline-flex items-center whitespace-nowrap font-mono text-[11px] text-emerald-300 sm:text-xs">
       <span>{items[index].substring(0, subIndex)}</span>
-      <span className="ml-0.5 inline-block h-4 w-[2px] animate-pulse bg-cyan-400" />
+      <span className="ml-0.5 inline-block h-3.5 w-[2px] flex-shrink-0 animate-pulse bg-cyan-400" />
     </span>
   );
 }
