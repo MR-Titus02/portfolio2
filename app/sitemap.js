@@ -1,6 +1,6 @@
 import { projectsData } from "@/utils/data/projects-data";
 
-const SITE_URL = "https://mrtitus.netlify.app";
+const SITE_URL = "https://mr-titus02.is-a.dev";
 
 export default function sitemap() {
   const now = new Date();

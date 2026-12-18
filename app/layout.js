@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://mrtitus.netlify.app";
+const SITE_URL = "https://mr-titus02.is-a.dev";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
