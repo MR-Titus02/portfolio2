@@ -77,7 +77,10 @@ export const metadata = {
     images: ["/profile.jpeg"],
   },
   verification: {
-    google: "n67FM8USfdrq3XBm_n0wghbhkrIBYjUYGdXIS_RmwCU",
+    google: [
+      "bELWCpDTNXDRU4JRjyZeo7gw5rA5E4W5t7xfcXxIzR4",
+      "n67FM8USfdrq3XBm_n0wghbhkrIBYjUYGdXIS_RmwCU",
+    ],
   },
   icons: {
     icon: [
