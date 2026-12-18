@@ -14,9 +14,35 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
+
+  const title = `${project.name} — ${project.subtitle}`;
+  const url = `/projects/${project.slug}`;
+
   return {
-    title: `${project.name} — ${project.subtitle} | Titus Senthilkumaran`,
+    title,
     description: project.shortDescription,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      type: "article",
+      url,
+      title: `${title} | Titus Senthilkumaran`,
+      description: project.shortDescription,
+      images: [
+        {
+          url: "/profile.jpeg",
+          width: 800,
+          height: 800,
+          alt: `${project.name} — ${project.subtitle}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Titus Senthilkumaran`,
+      description: project.shortDescription,
+    },
   };
 }
 

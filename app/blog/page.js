@@ -3,6 +3,22 @@
 import { personalData } from "@/utils/data/personal-data";
 import BlogCard from "../components/homepage/blog/blog-card";
 
+export const metadata = {
+  title: "Blog & Technical Writing",
+  description:
+    "Technical articles and engineering notes by Titus Senthilkumaran on full-stack development, AI, automation, and infrastructure.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: "Blog & Technical Writing | Titus Senthilkumaran",
+    description:
+      "Technical articles and engineering notes by Titus Senthilkumaran.",
+  },
+};
+
 async function getBlogs() {
   const res = await fetch(
     "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@titusroxsan",
