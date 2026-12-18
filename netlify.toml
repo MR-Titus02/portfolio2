@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://mrtitus.netlify.app/*"
+  to = "https://mr-titus02.is-a.dev/:splat"
+  status = 301
+  force = true
